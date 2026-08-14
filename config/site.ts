@@ -1,32 +1,29 @@
 export const siteConfig = {
-  name: "Launch UI",
-  url: "https://launchuicomponents.com",
-  getStartedUrl:
-    "https://launchuicomponents.com/docs/getting-started/introduction",
-  ogImage: "https://launchuicomponents.com/og.jpg",
+  name: "OnlyWayOnline",
+  url: "https://onlywayonline.com",
+  getStartedUrl: "mailto:info@onlywayonline.com",
+  ogImage: "https://onlywayonline.com/og.jpg",
   description:
-    "Landing page components built with React, Shadcn/ui and Tailwind that will make your website feel premium.",
-  version: "v2.10",
+    "OnlyWayOnline is a web development agency building websites, SaaS platforms and e-commerce experiences with strategy, impact and long-term online growth in mind.",
+  tagline: "Only means Strategy. Way means Impact. Online means Growth.",
+  version: "v1.0",
   links: {
-    twitter: "https://twitter.com/mikolajdobrucki",
-    github: "https://github.com/launch-ui/launch-ui",
-    email: "mailto:contact@mikolajdobrucki.com",
+    twitter: "https://twitter.com/onlywayonline",
+    github: "https://github.com/onlywayonline",
+    email: "mailto:info@onlywayonline.com",
   },
-  pricing: {
-    pro: "https://launchui.lemonsqueezy.com/buy/b4798c68-c858-4c34-860b-069b5a0d6c4e",
-    team: "https://launchui.lemonsqueezy.com/buy/130d8cfe-e123-464b-9f67-c74c5fedfb45",
+  contact: {
+    email: "info@onlywayonline.com",
+    address:
+      "Unit 971, 9th Floor, Aggarwal Millenium Tower 2, Netaji Subhash Place, Pitampura, Delhi 110034, India",
   },
   stats: {
-    figma: 10989,
-    github: 2078,
-    cli: 21675,
-    total: "34.7k+",
-    updated: "24 Jun 2026",
-    sections: 74,
-    illustrations: 23,
-    animations: 15,
-    templates: 7,
+    strategy: "Strategy",
+    impact: "Impact",
+    growth: "Growth",
+    commitment: "100%",
   },
 };
 
 export type SiteConfig = typeof siteConfig;
+

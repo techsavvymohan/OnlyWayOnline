@@ -5,28 +5,28 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:scale-98",
   {
     variants: {
       variant: {
         default:
-          "text-primary-foreground shadow-sm dark:hover:from-primary/80 hover:from-primary/70 dark:hover:to-primary/70 hover:to-primary/90 bg-linear-to-b from-primary/60 to-primary/100 dark:from-primary/100 dark:to-primary/70 border-t-primary",
+          "bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-md hover:shadow-lg border border-[#1D4ED8] dark:bg-[#2563EB] dark:text-white dark:hover:bg-[#1D4ED8]",
         destructive:
-          "bg-destructive/30 text-destructive-foreground shadow-xs hover:bg-destructive/90",
+          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90",
         outline:
-          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
-        glow: "glass-4 hover:glass-5 shadow-md",
+          "border-2 border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#EFF6FF] hover:border-[#2563EB] hover:text-[#2563EB] shadow-xs dark:bg-card dark:text-foreground dark:border-border dark:hover:border-brand",
+        glow: "border-2 border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#EFF6FF] hover:border-[#2563EB] hover:text-[#2563EB] shadow-sm dark:bg-card dark:text-foreground dark:border-border dark:hover:border-brand",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-foreground underline-offset-4 hover:underline",
+          "bg-[#EFF6FF] text-[#2563EB] hover:bg-[#DBEAFE] shadow-xs font-semibold dark:bg-secondary dark:text-foreground",
+        ghost: "hover:bg-accent hover:text-accent-foreground text-foreground",
+        link: "text-brand underline-offset-4 hover:underline font-semibold",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        xs: "h-7 rounded-md px-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-5",
-        icon: "size-9",
+        default: "h-10 px-5 py-2.5",
+        xs: "h-7 rounded-lg px-2.5 text-xs",
+        sm: "h-8 rounded-lg px-3.5 text-xs",
+        lg: "h-11 rounded-xl px-6 text-base font-semibold",
+        icon: "size-10",
       },
     },
     defaultVariants: {

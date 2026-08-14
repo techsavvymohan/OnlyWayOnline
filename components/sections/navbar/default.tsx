@@ -44,18 +44,20 @@ interface NavbarProps {
 
 export default function Navbar({
   logo = <LaunchUI />,
-  name = "Launch UI",
+  name = siteConfig.name,
   homeUrl = siteConfig.url,
   mobileLinks = [
-    { text: "Getting Started", href: siteConfig.url },
-    { text: "Components", href: siteConfig.url },
-    { text: "Documentation", href: siteConfig.url },
+    { text: "Services", href: "#services" },
+    { text: "About", href: "#about" },
+    { text: "Engagement", href: "#pricing" },
+    { text: "FAQ", href: "#faq" },
+    { text: "Contact", href: "#contact" },
   ],
   actions = [
-    { text: "Sign in", href: siteConfig.url, isButton: false },
+    { text: "About Us", href: "#about", isButton: false },
     {
-      text: "Get Started",
-      href: siteConfig.url,
+      text: "Discuss Project",
+      href: "#contact",
       isButton: true,
       variant: "default",
     },
@@ -65,26 +67,28 @@ export default function Navbar({
   className,
 }: NavbarProps) {
   return (
-    <header className={cn("sticky top-0 z-50 -mb-4 px-4 pb-4", className)}>
-      <div className="fade-bottom bg-background/15 absolute left-0 h-24 w-full backdrop-blur-lg"></div>
-      <div className="max-w-container relative mx-auto">
-        <NavbarComponent>
-          <NavbarLeft>
+    <header className={cn("sticky top-4 z-50 px-4 transition-all duration-300", className)}>
+      {/* Floating Glassmorphism Pill Container */}
+      <div className="max-w-container mx-auto rounded-full bg-white/75 dark:bg-card/75 border border-border/80 dark:border-border/30 px-5 py-2 shadow-lg shadow-brand/5 backdrop-blur-xl transition-all duration-500 hover:bg-white/90 dark:hover:bg-card/90 hover:border-brand/40">
+        <NavbarComponent className="py-1">
+          <NavbarLeft className="gap-6">
             <a
               href={homeUrl}
-              className="flex items-center gap-2 text-xl font-bold"
+              className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-foreground hover:opacity-90 transition-opacity"
             >
               {logo}
-              {name}
+              <span>{name}</span>
             </a>
             {showNavigation && (customNavigation || <Navigation />)}
           </NavbarLeft>
-          <NavbarRight>
+
+          <NavbarRight className="gap-3">
             {actions.map((action) =>
               action.isButton ? (
                 <Button
                   key={`${action.href}-${action.text}`}
                   variant={action.variant || "default"}
+                  className="rounded-full px-5 py-2 text-xs font-semibold shadow-md hover:shadow-lg transition-all duration-300"
                   asChild
                 >
                   <a href={action.href}>
@@ -97,37 +101,40 @@ export default function Navbar({
                 <a
                   key={`${action.href}-${action.text}`}
                   href={action.href}
-                  className="hidden text-sm md:block"
+                  className="text-muted-foreground hover:text-foreground hidden text-sm font-medium transition-colors duration-200 md:block"
                 >
                   {action.text}
                 </a>
               ),
             )}
+
+            {/* Mobile Sheet Navigation */}
             <Sheet>
               <SheetTrigger asChild>
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="shrink-0 md:hidden"
+                  className="rounded-full shrink-0 md:hidden"
                 >
                   <Menu className="size-5" />
                   <span className="sr-only">Toggle navigation menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right">
+              <SheetContent side="right" className="glass-2 backdrop-blur-2xl">
                 <SheetTitle className="sr-only">Navigation menu</SheetTitle>
-                <nav className="grid gap-6 text-lg font-medium">
+                <nav className="grid gap-6 pt-6 text-lg font-medium">
                   <a
                     href={homeUrl}
-                    className="flex items-center gap-2 text-xl font-bold"
+                    className="flex items-center gap-2.5 text-xl font-bold"
                   >
+                    {logo}
                     <span>{name}</span>
                   </a>
                   {mobileLinks.map((link) => (
                     <a
                       key={`${link.href}-${link.text}`}
                       href={link.href}
-                      className="text-muted-foreground hover:text-foreground"
+                      className="text-muted-foreground hover:text-brand font-medium transition-colors"
                     >
                       {link.text}
                     </a>

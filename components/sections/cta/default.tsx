@@ -11,29 +11,36 @@ interface CTAButtonProps extends Omit<LinkButtonProps, "children"> {
 
 interface CTAProps {
   title?: string;
+  description?: string;
   buttons?: CTAButtonProps[] | false;
   className?: string;
 }
 
 const DEFAULT_CTA_BUTTONS: CTAButtonProps[] = [
   {
-    href: siteConfig.getStartedUrl,
-    text: "Get Started",
+    href: "mailto:info@onlywayonline.com",
+    text: "Discuss your project",
     variant: "default",
   },
 ];
 
 export default function CTA({
-  title = "Start building",
+  title = "Your business deserves a better online path",
+  description = "Tell us what you are trying to build, what is holding your current website back and what you want people to do when they arrive. We will review the requirement and discuss a practical next step.",
   buttons = DEFAULT_CTA_BUTTONS,
   className,
 }: CTAProps) {
   return (
-    <Section className={cn("group relative overflow-hidden", className)}>
+    <Section id="contact" className={cn("group relative overflow-hidden", className)}>
       <div className="max-w-container relative z-10 mx-auto flex flex-col items-center gap-6 text-center sm:gap-8">
-        <h2 className="max-w-[640px] text-3xl leading-tight font-semibold sm:text-5xl sm:leading-tight">
+        <h2 className="max-w-[720px] text-3xl leading-tight font-semibold sm:text-5xl sm:leading-tight">
           {title}
         </h2>
+        {description && (
+          <p className="text-muted-foreground max-w-[640px] text-base sm:text-lg">
+            {description}
+          </p>
+        )}
         {buttons !== false && buttons.length > 0 && (
           <div className="flex justify-center gap-4">
             {buttons.map((button) => (
@@ -57,3 +64,4 @@ export default function CTA({
     </Section>
   );
 }
+

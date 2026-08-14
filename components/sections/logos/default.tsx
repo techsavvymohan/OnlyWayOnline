@@ -1,14 +1,15 @@
 import { ReactNode } from "react";
 
-import { siteConfig } from "@/config/site";
-
 import Figma from "../../logos/figma";
-import React from "../../logos/react";
+import GitHub from "../../logos/github";
+import LaunchUi from "../../logos/launch-ui";
+import ReactLogo from "../../logos/react";
 import ShadcnUi from "../../logos/shadcn-ui";
 import Tailwind from "../../logos/tailwind";
 import TypeScript from "../../logos/typescript";
 import { Badge } from "../../ui/badge";
 import Logo from "../../ui/logo";
+import { Marquee } from "../../ui/marquee";
 import { Section } from "../../ui/section";
 
 interface LogosProps {
@@ -19,49 +20,38 @@ interface LogosProps {
 }
 
 export default function Logos({
-  title = "Built with industry-standard tools and best practices",
+  title = "Built with industry-standard technologies and modern web architecture",
   badge = (
     <Badge variant="outline" className="border-brand/30 text-brand">
-      Last updated: {siteConfig.stats.updated}
+      Full-Stack & Technical SEO Foundation
     </Badge>
   ),
   logos = [
-    <Logo key="figma" image={Figma} name="Figma" />,
-    <Logo
-      key="react"
-      image={React}
-      name="React"
-      version="19.2.7"
-      badge="New"
-    />,
-    <Logo
-      key="typescript"
-      image={TypeScript}
-      name="TypeScript"
-      version="6.0.3"
-      badge="New"
-    />,
-    <Logo
-      key="shadcn"
-      image={ShadcnUi}
-      name="Shadcn/ui"
-      version="4.11.0"
-      badge="New"
-    />,
-    <Logo key="tailwind" image={Tailwind} name="Tailwind" version="4.2.1" />,
+    <Logo key="figma" image={Figma} name="Figma" badge="UI/UX" />,
+    <Logo key="react" image={ReactLogo} name="React 19" badge="Modern" />,
+    <Logo key="typescript" image={TypeScript} name="TypeScript" badge="Type-Safe" />,
+    <Logo key="shadcn" image={ShadcnUi} name="Shadcn/ui" badge="Accessible" />,
+    <Logo key="tailwind" image={Tailwind} name="Tailwind CSS" badge="v4.0" />,
+    <Logo key="launch-ui" image={LaunchUi} name="Launch UI" badge="Pro Components" />,
+    <Logo key="github" image={GitHub} name="GitHub" badge="CI/CD" />,
   ],
   className,
 }: LogosProps) {
   return (
     <Section className={className}>
       <div className="max-w-container mx-auto flex flex-col items-center gap-8 text-center">
-        <div className="flex flex-col items-center gap-6">
+        <div className="flex flex-col items-center gap-4">
           {badge !== false && badge}
-          <h2 className="text-md font-semibold sm:text-2xl">{title}</h2>
+          <h2 className="text-muted-foreground text-sm font-semibold tracking-wide uppercase sm:text-base">
+            {title}
+          </h2>
         </div>
+
         {logos !== false && logos.length > 0 && (
-          <div className="flex flex-wrap items-center justify-center gap-8">
-            {logos}
+          <div className="fade-x relative w-full overflow-hidden py-4">
+            <Marquee pauseOnHover duration="25s" gap="3rem">
+              {logos}
+            </Marquee>
           </div>
         )}
       </div>

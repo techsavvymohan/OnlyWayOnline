@@ -48,78 +48,85 @@ interface NavigationProps {
 export default function Navigation({
   menuItems = [
     {
-      title: "Getting started",
+      title: "Services",
+      content: "services",
+    },
+    {
+      title: "Approach",
       content: "default",
     },
     {
-      title: "Components",
-      content: "components",
+      title: "Engagement",
+      isLink: true,
+      href: "#pricing",
     },
     {
-      title: "Documentation",
+      title: "FAQ",
       isLink: true,
-      href: siteConfig.getStartedUrl,
+      href: "#faq",
     },
   ],
   components = [
     {
-      title: "Alert Dialog",
-      href: `${siteConfig.url}/docs/primitives/alert-dialog`,
+      title: "Business & Corporate Websites",
+      href: "#services",
       description:
-        "A modal dialog that interrupts the user with important content and expects a response.",
+        "Explain what you do, build credibility, and convert qualified visitors into leads.",
     },
     {
-      title: "Hover Card",
-      href: `${siteConfig.url}/docs/primitives/hover-card`,
+      title: "SaaS Platforms & MVPs",
+      href: "#services",
       description:
-        "For sighted users to preview content available behind a link.",
+        "Custom portals, dashboards, and scalable web apps built with solid architecture.",
     },
     {
-      title: "Progress",
-      href: `${siteConfig.url}/docs/primitives/progress`,
+      title: "E-Commerce Experiences",
+      href: "#services",
       description:
-        "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+        "Frictionless catalogue, cart, checkout, and payment integrations built to sell.",
     },
     {
-      title: "Scroll Area",
-      href: `${siteConfig.url}/docs/primitives/scroll-area`,
-      description: "A scrollable container with custom scrollbars.",
+      title: "Website Redesign",
+      href: "#services",
+      description:
+        "Modernize underperforming websites to improve speed, usability, and conversions.",
     },
     {
-      title: "Tabs",
-      href: `${siteConfig.url}/docs/primitives/tabs`,
+      title: "Technical SEO Development",
+      href: "#services",
       description:
-        "A set of layered sections of content, known as tab panels, that are displayed one at a time.",
+        "Crawlable page structure, metadata, indexability, and performance-aware builds.",
     },
     {
-      title: "Tooltip",
-      href: `${siteConfig.url}/docs/primitives/tooltip`,
+      title: "Continuous Improvement",
+      href: "#services",
       description:
-        "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+        "Post-launch support, security maintenance, bug fixes, and feature evolution.",
     },
   ],
   logo = <LaunchUI />,
-  logoTitle = "Launch UI",
-  logoDescription = "Landing page template built with React, Shadcn/ui and Tailwind that you can copy/paste into your project.",
-  logoHref = siteConfig.getStartedUrl,
+  logoTitle = "OnlyWayOnline",
+  logoDescription = "Only means Strategy. Way means Impact. Online means Growth.",
+  logoHref = "#about",
   introItems = [
     {
-      title: "Introduction",
-      href: siteConfig.getStartedUrl,
-      description: "Reusable components built using Radix UI and Tailwind CSS.",
+      title: "Only = Strategy",
+      href: "#about",
+      description: "We understand the business goal, audience, and real problem first.",
     },
     {
-      title: "Installation",
-      href: siteConfig.getStartedUrl,
-      description: "How to install dependencies and structure your app.",
+      title: "Way = Impact",
+      href: "#about",
+      description: "We create a clear digital path that helps people trust and act.",
     },
     {
-      title: "Typography",
-      href: siteConfig.getStartedUrl,
-      description: "Styles for headings, paragraphs, and lists.",
+      title: "Online = Growth",
+      href: "#about",
+      description: "We build a solid technical foundation for long-term visibility & sales.",
     },
   ],
 }: NavigationProps) {
+
   return (
     <NavigationMenu className="hidden md:flex">
       <NavigationMenuList>

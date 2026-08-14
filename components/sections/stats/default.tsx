@@ -10,45 +10,42 @@ interface StatItemProps {
 }
 
 interface StatsProps {
+  id?: string;
   items?: StatItemProps[] | false;
   className?: string;
 }
 
-function formatToThousands(value: number) {
-  return Math.round(value / 100) / 10;
-}
-
 const DEFAULT_STATS: StatItemProps[] = [
   {
-    label: "used by",
-    value: formatToThousands(siteConfig.stats.figma),
-    suffix: "k",
-    description: "designers on Figma Community",
+    label: "Only means",
+    value: "Strategy",
+    description: "Business goals and real problems before technology",
   },
   {
-    label: "over",
-    value: siteConfig.stats.github,
-    description: "clones and forks of the template on GitHub",
+    label: "Way means",
+    value: "Impact",
+    description: "Clear digital paths that help people trust and act",
   },
   {
-    label: "already",
-    value: formatToThousands(siteConfig.stats.cli),
-    suffix: "k",
-    description: "installations with shadcn/ui CLI",
+    label: "Online means",
+    value: "Growth",
+    description: "Solid foundations for visibility, leads and sales",
   },
   {
-    label: "includes",
-    value: siteConfig.stats.sections,
-    description: "blocks and sections",
+    label: "Our Standard",
+    value: "100%",
+    description: "Commitment to maintainable, secure web delivery",
   },
 ];
 
 export default function Stats({
+  id = "about",
   items = DEFAULT_STATS,
   className,
 }: StatsProps) {
   return (
-    <Section className={className}>
+    <Section id={id} className={className}>
+
       <div className="container mx-auto max-w-[960px]">
         {items !== false && items.length > 0 && (
           <div className="grid grid-cols-2 gap-12 sm:grid-cols-4">

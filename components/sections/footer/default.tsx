@@ -34,40 +34,46 @@ interface FooterProps {
 
 export default function FooterSection({
   logo = <LaunchUI />,
-  name = "Launch UI",
+  name = siteConfig.name,
   columns = [
     {
-      title: "Product",
+      title: "Capabilities",
       links: [
-        { text: "Changelog", href: siteConfig.url },
-        { text: "Documentation", href: siteConfig.url },
+        { text: "Business Websites", href: "#services" },
+        { text: "SaaS Platforms & MVPs", href: "#services" },
+        { text: "E-Commerce Experiences", href: "#services" },
+        { text: "Technical SEO Development", href: "#services" },
+        { text: "Website Redesign", href: "#services" },
       ],
     },
     {
       title: "Company",
       links: [
-        { text: "About", href: siteConfig.url },
-        { text: "Careers", href: siteConfig.url },
-        { text: "Blog", href: siteConfig.url },
+        { text: "About OnlyWayOnline", href: "#about" },
+        { text: "Our Promise", href: "#about" },
+        { text: "How We Develop", href: "#about" },
+        { text: "Engagement Options", href: "#pricing" },
+        { text: "FAQ", href: "#faq" },
       ],
     },
     {
       title: "Contact",
       links: [
-        { text: "Discord", href: siteConfig.url },
-        { text: "Twitter", href: siteConfig.url },
-        { text: "GitHub", href: siteConfig.links.github },
+        { text: "info@onlywayonline.com", href: "mailto:info@onlywayonline.com" },
+        { text: "Netaji Subhash Place, Delhi", href: "#contact" },
+        { text: "Start Project Conversation", href: "#contact" },
       ],
     },
   ],
-  copyright = "© 2026 Mikołaj Dobrucki. All rights reserved",
+  copyright = `© 2026 ${siteConfig.name}. Only means Strategy. Way means Impact. Online means Growth.`,
   policies = [
-    { text: "Privacy Policy", href: siteConfig.url },
-    { text: "Terms of Service", href: siteConfig.url },
+    { text: "Privacy Policy", href: "#" },
+    { text: "Terms of Service", href: "#" },
   ],
   showModeToggle = true,
   className,
 }: FooterProps) {
+
   return (
     <footer className={cn("bg-background w-full px-4", className)}>
       <div className="max-w-container mx-auto">

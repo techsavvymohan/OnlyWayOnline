@@ -31,7 +31,7 @@ export interface PricingColumnProps
   name: string;
   icon?: ReactNode;
   description: string;
-  price: number;
+  price?: number | string;
   originalPrice?: number;
   promotionText?: ReactNode;
   priceNote: string;
@@ -95,23 +95,34 @@ export function PricingColumn({
           <div className="flex items-center gap-3 lg:flex-col lg:items-start xl:flex-row xl:items-center">
             <div className="flex flex-col gap-1">
               <div className="flex items-baseline gap-1">
-                <span className="text-muted-foreground text-2xl font-bold">
-                  $
-                </span>
-                <span className="text-6xl font-bold">{price}</span>
+                {typeof price === "number" && price > 0 ? (
+                  <>
+                    <span className="text-muted-foreground text-2xl font-bold">
+                      $
+                    </span>
+                    <span className="text-6xl font-bold">{price}</span>
+                  </>
+                ) : (
+                  <span className="text-4xl font-bold">{price || "Custom"}</span>
+                )}
               </div>
             </div>
             <div className="flex min-h-[40px] flex-col">
-              {price > 0 && (
+              {typeof price === "number" && price > 0 ? (
                 <>
                   <span className="text-sm">one-time payment</span>
                   <span className="text-muted-foreground text-sm">
                     plus local taxes
                   </span>
                 </>
+              ) : (
+                <span className="text-muted-foreground text-sm">
+                  Tailored scope
+                </span>
               )}
             </div>
           </div>
+
           {promotionText && (
             <div className="text-brand-foreground h-6 text-sm font-medium">
               {promotionText}
