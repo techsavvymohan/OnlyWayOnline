@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  Code2,
-  Figma,
-  Globe,
-  Layers,
-  LayoutGrid,
-  Lock,
-  Rocket,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { Code2, Globe, Rocket, Zap } from "lucide-react";
 import React from "react";
 
 import { cn } from "@/lib/utils";
